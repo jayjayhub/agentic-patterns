@@ -7,57 +7,55 @@ built on LangChain / LangGraph with LangSmith traceability.
 
 ```
 agentic-patterns/
-├── main.py                  # entry point — run this to verify setup
-├── pytest.ini               # test config: marks, discovery, default options
+├── main.py                        # entry point — verify setup, run smoke checks
+├── pytest.ini                     # test config: marks, discovery, default options
 ├── requirements.txt
-├── .env.example             # copy to .env and fill in your keys
+├── .env.example                   # copy to .env and fill in your keys
+├── docs/                          # pattern documentation
+│   └── 01-react-agent.md
 ├── src/
 │   ├── __init__.py
-│   └── core/
+│   ├── core/
+│   │   ├── __init__.py
+│   │   └── llm.py                 # get_llm() factory — import this everywhere
+│   └── patterns/
 │       ├── __init__.py
-│       └── llm.py           # get_llm() factory — import this in every pattern
+│       └── react_agent.py         # Pattern 1: ReAct
 └── tests/
     ├── __init__.py
-    └── test_llm.py          # unit + smoke tests for the LLM factory
+    ├── test_llm.py
+    └── test_react_agent.py
 ```
 
-Patterns will be added under `src/patterns/` as you build them:
+---
 
-```
-src/
-└── patterns/
-    ├── react_agent.py       # planned
-    ├── reflection_agent.py  # planned
-    ├── plan_execute.py      # planned
-    ├── multi_agent.py       # planned
-    └── hitl_agent.py        # planned
-```
+## Patterns
 
-## Patterns Roadmap
+| # | Pattern | Status | Source | Docs | Tests |
+|---|---------|--------|--------|------|-------|
+| 0 | LLM Factory (`get_llm`) | done | `src/core/llm.py` | — | `tests/test_llm.py` |
+| 1 | ReAct Agent | done | `src/patterns/react_agent.py` | [docs/01-react-agent.md](docs/01-react-agent.md) | `tests/test_react_agent.py` |
+| 2 | Reflection / Self-Critique | planned | `src/patterns/reflection_agent.py` | — | — |
+| 3 | Plan and Execute | planned | `src/patterns/plan_execute.py` | — | — |
+| 4 | Multi-Agent Orchestrator | planned | `src/patterns/multi_agent.py` | — | — |
+| 5 | Human-in-the-Loop | planned | `src/patterns/hitl_agent.py` | — | — |
 
-| # | Pattern | Status | Module |
-|---|---------|--------|--------|
-| 0 | LLM Factory (`get_llm`) | done | `src/core/llm.py` |
-| 1 | Agent Loop (ReAct) | planned | `src/patterns/react_agent.py` |
-| 2 | Reflection / Self-Critique | planned | `src/patterns/reflection_agent.py` |
-| 3 | Plan and Execute | planned | `src/patterns/plan_execute.py` |
-| 4 | Multi-Agent Orchestrator | planned | `src/patterns/multi_agent.py` |
-| 5 | Human-in-the-Loop | planned | `src/patterns/hitl_agent.py` |
+---
 
 ## Quick Start
 
 ```bash
-# 1. Create and activate a virtual environment
-python -m venv .venv
+# 1. Create and activate a virtual environment with uv
+uv venv
 source .venv/bin/activate      # Windows: .venv\Scripts\activate
 
 # 2. Install dependencies
-pip install -r requirements.txt
+uv pip install -r requirements.txt
 
 # 3. Copy and fill in your keys
 cp .env.example .env
 
-# 4. Verify setup (checks all providers, prints a summary table)
+# 4. Verify all providers are reachable
 python main.py
 
 # 5. Test a specific provider
@@ -65,58 +63,91 @@ python main.py --provider anthropic
 python main.py --provider ollama --model llama3.1
 ```
 
+---
+
 ## Running Tests
 
 ```bash
 # All tests (unit + smoke, skips providers with missing keys)
-pytest tests/
+uv run pytest tests/
 
-# Unit tests only — fast, no network, always pass in CI
-pytest tests/ -m unit
+# Unit tests only — fast, no network, always green in CI
+uv run pytest tests/ -m unit
 
 # Smoke tests only — real LLM calls
-pytest tests/ -m smoke
+uv run pytest tests/ -m smoke
 
-# Verbose with print output visible (good for LangSmith status check)
-pytest tests/ -v -s
+# Specific pattern tests
+uv run pytest tests/test_react_agent.py
+
+# Verbose with stdout visible (good for LangSmith status)
+uv run pytest tests/ -v -s
 ```
 
 ### Test marks
 
 | Mark | When it runs | What it tests |
 |------|-------------|---------------|
-| `unit` | Always, no keys needed | Factory logic, error messages, defaults |
-| `smoke` | When keys / Ollama are present | Real LLM responses via invoke() |
+| `unit` | Always, no keys needed | Logic, routing, structure, mocks |
+| `smoke` | When keys / Ollama present | Real LLM responses via invoke() |
 
-## LangSmith Setup (optional but recommended)
+---
 
-LangSmith gives you a visual trace of every LLM call, token count, and latency.
-The free tier is generous enough for personal projects.
+## Using Patterns in Your Own Code
 
-1. Sign up at https://smith.langchain.com
-2. Create a project named `agentic-patterns`
-3. Copy your API key into `.env` as `LANGCHAIN_API_KEY`
-4. Set `LANGCHAIN_TRACING_V2=true` in `.env`
+Every pattern follows the same two-function structure:
 
-Every `get_llm()` call will appear automatically in your dashboard with no code changes.
+```python
+# 1. Build the graph (once at startup)
+graph = build_<pattern>(llm, tools, ...)
 
-## Using get_llm() in a Pattern
+# 2. Run it (once per user request)
+result = run_<pattern>(graph, user_input, thread_id="session-id")
+```
+
+Example with the ReAct agent:
 
 ```python
 from src.core.llm import get_llm
+from src.patterns.react_agent import build_react_agent, run_react_agent
+from langchain_core.tools import tool
 
-# Default: local Ollama (free, private)
-llm = get_llm()
+@tool
+def add(a: int, b: int) -> int:
+    """Add two integers."""
+    return a + b
 
-# Anthropic Claude
-llm = get_llm("anthropic")
-llm = get_llm("anthropic", model="claude-haiku-4-5-20251001")  # cheaper/faster
-
-# OpenAI
-llm = get_llm("openai")
-llm = get_llm("openai", model="gpt-4o-mini", temperature=0.7)
-
-# All return a LangChain BaseChatModel — same interface everywhere
-response = llm.invoke("Hello!")
-print(response.content)
+llm    = get_llm("anthropic")
+graph  = build_react_agent(llm, tools=[add])
+answer = run_react_agent(graph, "What is 17 + 25?")
+print(answer)
 ```
+
+---
+
+## LangSmith Tracing
+
+Set these in your `.env` to enable automatic tracing of every LLM call:
+
+```
+LANGCHAIN_TRACING_V2=true
+LANGCHAIN_API_KEY=your-key
+LANGCHAIN_PROJECT=agentic-patterns
+```
+
+Visit [smith.langchain.com](https://smith.langchain.com) to see traces.
+No code changes needed — tracing is automatic via LangChain callbacks.
+
+---
+
+## Versions
+
+| Package | Version |
+|---------|---------|
+| Python | >= 3.11 |
+| langgraph | >= 0.3.0 |
+| langchain-core | >= 0.3.0 |
+| langchain-anthropic | >= 0.3.0 |
+| langchain-openai | >= 0.3.0 |
+| langchain-ollama | >= 0.2.0 |
+| langsmith | >= 0.2.0 |

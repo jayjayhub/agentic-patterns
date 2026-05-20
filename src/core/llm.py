@@ -53,7 +53,7 @@ load_dotenv(override=True)
 # Change a default here and every caller picks it up automatically.
 
 DEFAULTS: dict[str, str] = {
-    "ollama":    "llama3.1",
+    "ollama":    "qwen2.5-coder:7b",
     "anthropic": "claude-sonnet-4-6",
     "openai":    "gpt-4o-mini",
 }

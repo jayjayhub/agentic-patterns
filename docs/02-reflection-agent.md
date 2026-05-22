@@ -110,13 +110,13 @@ Benefits over PythonREPLTool:
 - No dependency conflicts
 - Isolated process (crashes do not affect the agent)
 - 10-second timeout prevents infinite loops
-- Reusable in other patterns (exported from `reflection_agent.py`)
+- Reusable in other patterns (exported from `agentic_patterns.patterns.reflection_agent`)
 
 ---
 
 ## Implementation
 
-**File:** `src/patterns/reflection_agent.py`
+**File:** `agentic_patterns/patterns/reflection_agent.py`
 
 ### Public API
 
@@ -146,8 +146,8 @@ class ReflectionResult:
 ### Step 1 — Build the agent
 
 ```python
-from src.core.llm import get_llm
-from src.patterns.reflection_agent import build_reflect_agent
+from agentic_patterns.core.llm import get_llm
+from agentic_patterns.patterns.reflection_agent import build_reflect_agent
 
 llm   = get_llm("anthropic")
 graph = build_reflect_agent(
@@ -159,7 +159,7 @@ graph = build_reflect_agent(
 ### Step 2 — Run it
 
 ```python
-from src.patterns.reflection_agent import run_reflect_agent
+from agentic_patterns.patterns.reflection_agent import run_reflect_agent
 
 result = run_reflect_agent(
     graph,
@@ -176,7 +176,7 @@ print(f"Output: {result.exec_output}")
 ### Step 3 — Use execute_python as a standalone tool
 
 ```python
-from src.patterns.reflection_agent import execute_python
+from agentic_patterns.patterns.reflection_agent import execute_python
 
 output = execute_python.invoke({"code": "print(2 + 2)"})
 # "SUCCESS:\n4"

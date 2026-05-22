@@ -74,8 +74,8 @@ class TestBuildReactAgent:
     @pytest.mark.unit
     def test_graph_compiles_without_error(self):
         """build_react_agent() should return a compiled graph without raising."""
-        from src.core.llm import get_llm
-        from src.patterns.react_agent import build_react_agent
+        from agentic_patterns.core.llm import get_llm
+        from agentic_patterns.patterns.react_agent import build_react_agent
 
         llm = get_llm("ollama") if _ollama_reachable() else _mock_llm()
         graph = build_react_agent(llm, tools=[add, greet])
@@ -84,7 +84,7 @@ class TestBuildReactAgent:
     @pytest.mark.unit
     def test_graph_has_agent_and_tools_nodes(self):
         """Compiled graph must contain 'agent' and 'tools' nodes."""
-        from src.patterns.react_agent import build_react_agent
+        from agentic_patterns.patterns.react_agent import build_react_agent
 
         llm = _mock_llm()
         graph = build_react_agent(llm, tools=[add])
@@ -99,7 +99,7 @@ class TestBuildReactAgent:
         An agent with no tools is valid — it just never routes to the tools node.
         Useful for pure conversational agents.
         """
-        from src.patterns.react_agent import build_react_agent
+        from agentic_patterns.patterns.react_agent import build_react_agent
 
         llm = _mock_llm()
         graph = build_react_agent(llm, tools=[])
@@ -108,7 +108,7 @@ class TestBuildReactAgent:
     @pytest.mark.unit
     def test_custom_system_prompt_is_accepted(self):
         """build_react_agent() should accept a custom system prompt without error."""
-        from src.patterns.react_agent import build_react_agent
+        from agentic_patterns.patterns.react_agent import build_react_agent
 
         llm = _mock_llm()
         graph = build_react_agent(
@@ -134,7 +134,7 @@ class TestShouldContinueRouting:
         When the last message is an AIMessage with tool_calls,
         the graph should route to the 'tools' node.
         """
-        from src.patterns.react_agent import build_react_agent
+        from agentic_patterns.patterns.react_agent import build_react_agent
 
         # Build a graph so we can extract the compiled structure
         llm = _mock_llm_with_tool_call()
@@ -158,7 +158,7 @@ class TestShouldContinueRouting:
         When the LLM responds with plain text (no tool_calls),
         the graph should go straight to END.
         """
-        from src.patterns.react_agent import build_react_agent
+        from agentic_patterns.patterns.react_agent import build_react_agent
 
         llm = _mock_llm_final_answer("The answer is 42.")
         graph = build_react_agent(llm, tools=[add])
@@ -183,7 +183,7 @@ class TestMemoryPersistence:
         Two invocations on the same thread_id should accumulate messages.
         The second call's history should be longer than the first.
         """
-        from src.patterns.react_agent import build_react_agent, run_react_agent
+        from agentic_patterns.patterns.react_agent import build_react_agent, run_react_agent
 
         llm = _mock_llm_final_answer("Got it.")
         graph = build_react_agent(llm, tools=[])
@@ -214,7 +214,7 @@ class TestMemoryPersistence:
         Two different thread_ids must not share state.
         Messages from thread A must not appear in thread B.
         """
-        from src.patterns.react_agent import build_react_agent, run_react_agent
+        from agentic_patterns.patterns.react_agent import build_react_agent, run_react_agent
 
         llm = _mock_llm_final_answer("Response.")
         graph = build_react_agent(llm, tools=[])
@@ -241,7 +241,7 @@ class TestRunReactAgent:
     @pytest.mark.unit
     def test_returns_string(self):
         """run_react_agent() must always return a plain string."""
-        from src.patterns.react_agent import build_react_agent, run_react_agent
+        from agentic_patterns.patterns.react_agent import build_react_agent, run_react_agent
 
         llm = _mock_llm_final_answer("Hello there!")
         graph = build_react_agent(llm, tools=[])
@@ -253,7 +253,7 @@ class TestRunReactAgent:
     @pytest.mark.unit
     def test_stream_mode_returns_string(self):
         """run_react_agent() with stream=True must also return a plain string."""
-        from src.patterns.react_agent import build_react_agent, run_react_agent
+        from agentic_patterns.patterns.react_agent import build_react_agent, run_react_agent
 
         llm = _mock_llm_final_answer("Streaming answer.")
         graph = build_react_agent(llm, tools=[])
@@ -275,8 +275,8 @@ class TestReactAgentAnthropicSmoke:
         Full end-to-end: Anthropic LLM should call the add tool when asked
         to compute a sum, and return the correct result in its final answer.
         """
-        from src.core.llm import get_llm
-        from src.patterns.react_agent import build_react_agent, run_react_agent
+        from agentic_patterns.core.llm import get_llm
+        from agentic_patterns.patterns.react_agent import build_react_agent, run_react_agent
 
         llm = get_llm("anthropic", model="claude-haiku-4-5-20251001")
         graph = build_react_agent(llm, tools=[add, greet])
@@ -292,8 +292,8 @@ class TestReactAgentAnthropicSmoke:
         """
         Second message in same thread should reference context from the first.
         """
-        from src.core.llm import get_llm
-        from src.patterns.react_agent import build_react_agent, run_react_agent
+        from agentic_patterns.core.llm import get_llm
+        from agentic_patterns.patterns.react_agent import build_react_agent, run_react_agent
 
         llm = get_llm("anthropic", model="claude-haiku-4-5-20251001")
         graph = build_react_agent(llm, tools=[greet])
@@ -310,8 +310,8 @@ class TestReactAgentOllamaSmoke:
     @skip_no_ollama
     def test_ollama_responds_without_error(self):
         """Ollama ReAct agent should complete without raising."""
-        from src.core.llm import get_llm
-        from src.patterns.react_agent import build_react_agent, run_react_agent
+        from agentic_patterns.core.llm import get_llm
+        from agentic_patterns.patterns.react_agent import build_react_agent, run_react_agent
 
         llm = get_llm("ollama")
         graph = build_react_agent(llm, tools=[greet])

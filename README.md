@@ -8,19 +8,19 @@ built on LangChain / LangGraph with LangSmith traceability.
 ```
 agentic-patterns/
 ├── main.py                        # entry point — verify setup, run smoke checks
-├── pytest.ini                     # test config: marks, discovery, default options
-├── requirements.txt
+├── pyproject.toml                 # project config, dependencies
 ├── .env.example                   # copy to .env and fill in your keys
 ├── docs/                          # pattern documentation
 │   └── 01-react-agent.md
 ├── src/
-│   ├── __init__.py
-│   ├── core/
-│   │   ├── __init__.py
-│   │   └── llm.py                 # get_llm() factory — import this everywhere
-│   └── patterns/
+│   └── agentic_patterns/          # the installable package
 │       ├── __init__.py
-│       └── react_agent.py         # Pattern 1: ReAct
+│       ├── core/
+│       │   ├── __init__.py
+│       │   └── llm.py             # get_llm() factory — import this everywhere
+│       └── patterns/
+│           ├── __init__.py
+│           └── react_agent.py     # Pattern 1: ReAct
 └── tests/
     ├── __init__.py
     ├── test_llm.py
@@ -33,12 +33,12 @@ agentic-patterns/
 
 | # | Pattern | Status | Source | Docs | Tests |
 |---|---------|--------|--------|------|-------|
-| 0 | LLM Factory (`get_llm`) | done | `src/core/llm.py` | — | `tests/test_llm.py` |
-| 1 | ReAct Agent | done | `src/patterns/react_agent.py` | [docs/01-react-agent.md](docs/01-react-agent.md) | `tests/test_react_agent.py` |
-| 2 | Reflection / Self-Critique | done | `src/patterns/reflection_agent.py` | [docs/02-reflection-agent.md](docs/02-reflection-agent.md) | `tests/test_reflection_agent.py` |
-| 3 | Plan and Execute | planned | `src/patterns/plan_execute.py` | — | — |
-| 4 | Multi-Agent Orchestrator | planned | `src/patterns/multi_agent.py` | — | — |
-| 5 | Human-in-the-Loop | planned | `src/patterns/hitl_agent.py` | — | — |
+| 0 | LLM Factory (`get_llm`) | done | `agentic_patterns/core/llm.py` | — | `tests/test_llm.py` |
+| 1 | ReAct Agent | done | `agentic_patterns/patterns/react_agent.py` | [docs/01-react-agent.md](docs/01-react-agent.md) | `tests/test_react_agent.py` |
+| 2 | Reflection / Self-Critique | done | `agentic_patterns/patterns/reflection_agent.py` | [docs/02-reflection-agent.md](docs/02-reflection-agent.md) | `tests/test_reflection_agent.py` |
+| 3 | Plan and Execute | planned | `agentic_patterns/patterns/plan_execute.py` | — | — |
+| 4 | Multi-Agent Orchestrator | planned | `agentic_patterns/patterns/multi_agent.py` | — | — |
+| 5 | Human-in-the-Loop | planned | `agentic_patterns/patterns/hitl_agent.py` | — | — |
 
 ---
 
@@ -108,8 +108,8 @@ result = run_<pattern>(graph, user_input, thread_id="session-id")
 Example with the ReAct agent:
 
 ```python
-from src.core.llm import get_llm
-from src.patterns.react_agent import build_react_agent, run_react_agent
+from agentic_patterns.core.llm import get_llm
+from agentic_patterns.patterns.react_agent import build_react_agent, run_react_agent
 from langchain_core.tools import tool
 
 @tool

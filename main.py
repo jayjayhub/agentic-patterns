@@ -23,10 +23,10 @@ from rich.table import Table
 
 load_dotenv(override=True)
 
-# Ensure src/ is importable when running from the project root
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+# Ensure agentic_patterns is importable when running from project root
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "src"))
 
-from src.core.llm import DEFAULTS, VALID_PROVIDERS, get_llm
+from agentic_patterns.core.llm import DEFAULTS, VALID_PROVIDERS, get_llm
 
 console = Console()
 
@@ -105,7 +105,7 @@ def run_single_provider(provider: str, model: str | None) -> None:
         console.print(Panel(
             f"[green]get_llm('{provider}') is working.[/green]\n\n"
             f"Import it in any pattern file:\n"
-            f"  [cyan]from src.core.llm import get_llm[/cyan]\n"
+            f"  [cyan]from agentic_patterns.core.llm import get_llm[/cyan]\n"
             f"  [cyan]llm = get_llm('{provider}')[/cyan]",
             border_style="green",
         ))

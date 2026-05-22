@@ -1,6 +1,6 @@
 # run_example.py
-from src.core.llm import get_llm
-from src.patterns.reflection_agent import build_reflect_agent, run_reflect_agent
+from agentic_patterns.core.llm import get_llm
+from agentic_patterns.patterns.reflection_agent import build_reflect_agent, run_reflect_agent
 
 # Step 1 — pick your provider
 llm = get_llm("openai")                          # or "openai" or "ollama"

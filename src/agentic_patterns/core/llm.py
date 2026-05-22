@@ -28,7 +28,7 @@ when those env vars are present.
 
 USAGE EXAMPLES
 --------------
-  from src.core.llm import get_llm
+  from agentic_patterns.core.llm import get_llm
 
   llm = get_llm()                                  # Ollama default
   llm = get_llm("ollama", model="llama3.1")

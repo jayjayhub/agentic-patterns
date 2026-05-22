@@ -89,7 +89,7 @@ runner.invoke({"input": "What is 2 + 2?", "chat_history": []})
 
 ## Implementation
 
-**File:** `src/patterns/react_agent.py`
+**File:** `agentic_patterns/patterns/react_agent.py`
 
 ### Public API
 
@@ -104,8 +104,8 @@ Builds and compiles the LangGraph StateGraph. Accepts any `BaseChatModel`
 from `get_llm()` and a list of `@tool`-decorated functions.
 
 ```python
-from src.core.llm import get_llm
-from src.patterns.react_agent import build_react_agent
+from agentic_patterns.core.llm import get_llm
+from agentic_patterns.patterns.react_agent import build_react_agent
 
 llm   = get_llm("anthropic")
 graph = build_react_agent(llm, tools=[my_tool], system_prompt="You are a helpful assistant.")
@@ -117,7 +117,7 @@ Invokes the compiled graph and returns the final answer as a plain string.
 Pass the same `thread_id` across calls to maintain conversation history.
 
 ```python
-from src.patterns.react_agent import run_react_agent
+from agentic_patterns.patterns.react_agent import run_react_agent
 
 answer = run_react_agent(graph, "What is 17 + 25?", thread_id="session-1")
 print(answer)  # "17 + 25 = 42"
@@ -149,8 +149,8 @@ Each `@tool` function needs a docstring — the LLM reads it to decide when to c
 ### Step 2 — Build the agent
 
 ```python
-from src.core.llm import get_llm
-from src.patterns.react_agent import build_react_agent
+from agentic_patterns.core.llm import get_llm
+from agentic_patterns.patterns.react_agent import build_react_agent
 
 llm   = get_llm()           # defaults to Ollama
 graph = build_react_agent(
@@ -163,7 +163,7 @@ graph = build_react_agent(
 ### Step 3 — Run it
 
 ```python
-from src.patterns.react_agent import run_react_agent
+from agentic_patterns.patterns.react_agent import run_react_agent
 
 # Single turn
 answer = run_react_agent(graph, "What is 17 + 25?")

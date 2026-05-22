@@ -62,7 +62,7 @@ class TestStructuredOutputSchemas:
     @pytest.mark.unit
     def test_generate_response_valid(self):
         """GenerateResponse should accept valid code and explanation fields."""
-        from src.patterns.reflection_agent import GenerateResponse
+        from agentic_patterns.patterns.reflection_agent import GenerateResponse
 
         r = GenerateResponse(
             code="def hello():\n    return 'hi'",
@@ -75,7 +75,7 @@ class TestStructuredOutputSchemas:
     def test_generate_response_requires_code_and_explanation(self):
         """GenerateResponse must reject missing required fields."""
         from pydantic import ValidationError
-        from src.patterns.reflection_agent import GenerateResponse
+        from agentic_patterns.patterns.reflection_agent import GenerateResponse
 
         with pytest.raises(ValidationError):
             GenerateResponse(explanation="Missing code field.") # type: ignore
@@ -83,7 +83,7 @@ class TestStructuredOutputSchemas:
     @pytest.mark.unit
     def test_critique_response_valid_passing(self):
         """CritiqueResponse should accept a passing critique."""
-        from src.patterns.reflection_agent import CritiqueResponse
+        from agentic_patterns.patterns.reflection_agent import CritiqueResponse
 
         r = CritiqueResponse(
             passed=True,
@@ -97,7 +97,7 @@ class TestStructuredOutputSchemas:
     @pytest.mark.unit
     def test_critique_response_valid_failing(self):
         """CritiqueResponse should accept a failing critique with issues."""
-        from src.patterns.reflection_agent import CritiqueResponse
+        from agentic_patterns.patterns.reflection_agent import CritiqueResponse
 
         r = CritiqueResponse(
             passed=False,
@@ -113,7 +113,7 @@ class TestStructuredOutputSchemas:
     def test_critique_response_score_bounds(self):
         """CritiqueResponse score must be between 1 and 10 inclusive."""
         from pydantic import ValidationError
-        from src.patterns.reflection_agent import CritiqueResponse
+        from agentic_patterns.patterns.reflection_agent import CritiqueResponse
 
         with pytest.raises(ValidationError):
             CritiqueResponse(passed=False, score=0, issues=[], suggestions=[])
@@ -124,7 +124,7 @@ class TestStructuredOutputSchemas:
     @pytest.mark.unit
     def test_critique_response_defaults_empty_lists(self):
         """issues and suggestions should default to empty lists if not provided."""
-        from src.patterns.reflection_agent import CritiqueResponse
+        from agentic_patterns.patterns.reflection_agent import CritiqueResponse
 
         r = CritiqueResponse(passed=True, score=9)
         assert r.issues == []
@@ -139,33 +139,33 @@ class TestExecutePythonTool:
 
     @pytest.mark.unit
     def test_successful_code_returns_success_prefix(self):
-        from src.patterns.reflection_agent import execute_python
+        from agentic_patterns.patterns.reflection_agent import execute_python
         result = execute_python.invoke({"code": "print('hello')"})
         assert result.startswith("SUCCESS:")
         assert "hello" in result
 
     @pytest.mark.unit
     def test_failed_code_returns_error_prefix(self):
-        from src.patterns.reflection_agent import execute_python
+        from agentic_patterns.patterns.reflection_agent import execute_python
         result = execute_python.invoke({"code": "raise ValueError('boom')"})
         assert result.startswith("ERROR:")
 
     @pytest.mark.unit
     def test_syntax_error_returns_error_prefix(self):
-        from src.patterns.reflection_agent import execute_python
+        from agentic_patterns.patterns.reflection_agent import execute_python
         result = execute_python.invoke({"code": "def broken(: pass"})
         assert result.startswith("ERROR:")
 
     @pytest.mark.unit
     def test_no_print_returns_no_output_message(self):
-        from src.patterns.reflection_agent import execute_python
+        from agentic_patterns.patterns.reflection_agent import execute_python
         result = execute_python.invoke({"code": "x = 1 + 1"})
         assert result.startswith("SUCCESS:")
         assert "no output" in result.lower()
 
     @pytest.mark.unit
     def test_multiline_code_executes(self):
-        from src.patterns.reflection_agent import execute_python
+        from agentic_patterns.patterns.reflection_agent import execute_python
         code = "def add(a, b):\n    return a + b\nprint(add(2, 3))"
         result = execute_python.invoke({"code": code})
         assert result.startswith("SUCCESS:")
@@ -180,13 +180,13 @@ class TestBuildReflectAgent:
 
     @pytest.mark.unit
     def test_graph_compiles_without_error(self):
-        from src.patterns.reflection_agent import build_reflect_agent
+        from agentic_patterns.patterns.reflection_agent import build_reflect_agent
         graph = build_reflect_agent(_mock_llm_passing())
         assert graph is not None
 
     @pytest.mark.unit
     def test_graph_has_required_nodes(self):
-        from src.patterns.reflection_agent import build_reflect_agent
+        from agentic_patterns.patterns.reflection_agent import build_reflect_agent
         graph = build_reflect_agent(_mock_llm_passing())
         nodes = set(graph.get_graph().nodes.keys())
         for expected in ("generate", "critique", "execute", "revise"):
@@ -194,7 +194,7 @@ class TestBuildReflectAgent:
 
     @pytest.mark.unit
     def test_custom_max_iterations_accepted(self):
-        from src.patterns.reflection_agent import build_reflect_agent
+        from agentic_patterns.patterns.reflection_agent import build_reflect_agent
         graph = build_reflect_agent(_mock_llm_passing(), max_iterations=5)
         assert graph is not None
 
@@ -208,7 +208,7 @@ class TestReflectionLoop:
     @pytest.mark.unit
     def test_passes_on_first_iteration_when_code_is_good(self):
         """Passing critique + successful execution should finish in 1 iteration."""
-        from src.patterns.reflection_agent import build_reflect_agent, run_reflect_agent
+        from agentic_patterns.patterns.reflection_agent import build_reflect_agent, run_reflect_agent
 
         graph = build_reflect_agent(_mock_llm_passing(), max_iterations=3)
         result = run_reflect_agent(graph, "Write a hello world function", thread_id="t-pass")
@@ -220,7 +220,7 @@ class TestReflectionLoop:
     @pytest.mark.unit
     def test_stops_at_max_iterations(self):
         """Graph must stop at max_iterations even if critique never passes."""
-        from src.patterns.reflection_agent import build_reflect_agent, run_reflect_agent
+        from agentic_patterns.patterns.reflection_agent import build_reflect_agent, run_reflect_agent
 
         graph = build_reflect_agent(_mock_llm_always_failing(), max_iterations=2)
         result = run_reflect_agent(graph, "Write some code", thread_id="t-fail")
@@ -233,7 +233,7 @@ class TestReflectionLoop:
         If critique passes but code crashes at runtime, the loop must continue
         to the next iteration rather than stopping.
         """
-        from src.patterns.reflection_agent import build_reflect_agent, run_reflect_agent
+        from agentic_patterns.patterns.reflection_agent import build_reflect_agent, run_reflect_agent
 
         graph = build_reflect_agent(_mock_llm_broken_then_fixed(), max_iterations=3)
         result = run_reflect_agent(graph, "Write a function", thread_id="t-exec-err")
@@ -246,7 +246,7 @@ class TestReflectionResult:
 
     @pytest.mark.unit
     def test_result_is_reflection_result_dataclass(self):
-        from src.patterns.reflection_agent import (
+        from agentic_patterns.patterns.reflection_agent import (
             ReflectionResult, build_reflect_agent, run_reflect_agent,
         )
         graph = build_reflect_agent(_mock_llm_passing())
@@ -255,7 +255,7 @@ class TestReflectionResult:
 
     @pytest.mark.unit
     def test_result_has_all_fields(self):
-        from src.patterns.reflection_agent import build_reflect_agent, run_reflect_agent
+        from agentic_patterns.patterns.reflection_agent import build_reflect_agent, run_reflect_agent
 
         graph = build_reflect_agent(_mock_llm_passing())
         result = run_reflect_agent(graph, "Write hello world", thread_id="t-fields")
@@ -273,8 +273,8 @@ class TestReflectionAnthropicSmoke:
     @pytest.mark.smoke
     @skip_no_anthropic
     def test_generates_runnable_python_code(self):
-        from src.core.llm import get_llm
-        from src.patterns.reflection_agent import build_reflect_agent, run_reflect_agent
+        from agentic_patterns.core.llm import get_llm
+        from agentic_patterns.patterns.reflection_agent import build_reflect_agent, run_reflect_agent
 
         llm   = get_llm("anthropic", model="claude-haiku-4-5-20251001")
         graph = build_reflect_agent(llm, max_iterations=3)
@@ -296,8 +296,8 @@ class TestReflectionAnthropicSmoke:
         Verify that with_structured_output() produces valid Pydantic instances
         rather than raw strings. Checks the schema validation is actually active.
         """
-        from src.core.llm import get_llm
-        from src.patterns.reflection_agent import (
+        from agentic_patterns.core.llm import get_llm
+        from agentic_patterns.patterns.reflection_agent import (
             CritiqueResponse, GenerateResponse, build_reflect_agent, run_reflect_agent,
         )
 
@@ -319,8 +319,8 @@ class TestReflectionOllamaSmoke:
     @pytest.mark.smoke
     @skip_no_ollama
     def test_ollama_generates_code_without_error(self):
-        from src.core.llm import get_llm
-        from src.patterns.reflection_agent import build_reflect_agent, run_reflect_agent
+        from agentic_patterns.core.llm import get_llm
+        from agentic_patterns.patterns.reflection_agent import build_reflect_agent, run_reflect_agent
 
         llm   = get_llm("ollama")
         graph = build_reflect_agent(llm, max_iterations=2)
@@ -342,7 +342,7 @@ def _mock_llm_passing() -> MagicMock:
     LLM whose with_structured_output() always returns a passing GenerateResponse
     and a passing CritiqueResponse. Simulates a perfect first attempt.
     """
-    from src.patterns.reflection_agent import CritiqueResponse, GenerateResponse
+    from agentic_patterns.patterns.reflection_agent import CritiqueResponse, GenerateResponse
 
     generate_resp = GenerateResponse(
         code=(
@@ -373,7 +373,7 @@ def _mock_llm_passing() -> MagicMock:
 
 def _mock_llm_always_failing() -> MagicMock:
     """LLM whose critique always returns passed=False. Tests max_iterations stop."""
-    from src.patterns.reflection_agent import CritiqueResponse, GenerateResponse
+    from agentic_patterns.patterns.reflection_agent import CritiqueResponse, GenerateResponse
 
     generate_resp = GenerateResponse(code="def foo(): pass", explanation="A stub.")
     critique_resp = CritiqueResponse(
@@ -399,7 +399,7 @@ def _mock_llm_broken_then_fixed() -> MagicMock:
     then valid code on iteration 2. Critique always passes.
     Tests that execution errors override a passing critique.
     """
-    from src.patterns.reflection_agent import CritiqueResponse, GenerateResponse
+    from agentic_patterns.patterns.reflection_agent import CritiqueResponse, GenerateResponse
 
     broken = GenerateResponse(
         code="raise RuntimeError('intentional failure')",

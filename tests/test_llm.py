@@ -117,7 +117,7 @@ class TestGetLlmUnit:
     @pytest.mark.unit
     def test_invalid_provider_raises_value_error(self):
         """get_llm() must reject unknown provider names immediately."""
-        from src.core.llm import get_llm
+        from agentic_patterns.core.llm import get_llm
 
         with pytest.raises(ValueError, match="Unknown provider 'bad_provider'"):
             get_llm("bad_provider")
@@ -125,7 +125,7 @@ class TestGetLlmUnit:
     @pytest.mark.unit
     def test_invalid_provider_message_lists_valid_options(self):
         """Error message should tell the user what the valid options are."""
-        from src.core.llm import get_llm
+        from agentic_patterns.core.llm import get_llm
 
         with pytest.raises(ValueError) as exc_info:
             get_llm("gpt4")  # common mistake: using model name as provider
@@ -144,7 +144,7 @@ class TestGetLlmUnit:
         """
         monkeypatch.setenv("ANTHROPIC_API_KEY", "fake-key-for-unit-test")
 
-        from src.core.llm import get_llm
+        from agentic_patterns.core.llm import get_llm
 
         # These should all resolve to the Anthropic provider without raising ValueError
         for variant in ("Anthropic", "ANTHROPIC", "AnThroPic"):
@@ -159,7 +159,7 @@ class TestGetLlmUnit:
         """
         monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
 
-        from src.core.llm import get_llm
+        from agentic_patterns.core.llm import get_llm
 
         with pytest.raises(EnvironmentError, match="ANTHROPIC_API_KEY"):
             get_llm("anthropic")
@@ -169,7 +169,7 @@ class TestGetLlmUnit:
         """get_llm("openai") must raise EnvironmentError when OPENAI_API_KEY is missing."""
         monkeypatch.delenv("OPENAI_API_KEY", raising=False)
 
-        from src.core.llm import get_llm
+        from agentic_patterns.core.llm import get_llm
 
         with pytest.raises(EnvironmentError, match="OPENAI_API_KEY"):
             get_llm("openai")
@@ -177,7 +177,7 @@ class TestGetLlmUnit:
     @pytest.mark.unit
     def test_defaults_dict_has_all_providers(self):
         """DEFAULTS must contain an entry for every valid provider."""
-        from src.core.llm import DEFAULTS, VALID_PROVIDERS
+        from agentic_patterns.core.llm import DEFAULTS, VALID_PROVIDERS
 
         for provider in VALID_PROVIDERS:
             assert provider in DEFAULTS, f"DEFAULTS missing entry for provider '{provider}'"
@@ -191,7 +191,7 @@ class TestGetLlmUnit:
         """
         monkeypatch.setenv("ANTHROPIC_API_KEY", "fake-key-for-unit-test")
 
-        from src.core.llm import get_llm
+        from agentic_patterns.core.llm import get_llm
 
         custom_model = "claude-haiku-4-5-20251001"
         llm = get_llm("anthropic", model=custom_model)
@@ -218,7 +218,7 @@ class TestOllamaSmoke:
         """get_llm('ollama') should return a LangChain BaseChatModel."""
         from langchain_core.language_models.chat_models import BaseChatModel
 
-        from src.core.llm import get_llm
+        from agentic_patterns.core.llm import get_llm
 
         llm = get_llm("ollama")
         assert isinstance(llm, BaseChatModel)
@@ -227,7 +227,7 @@ class TestOllamaSmoke:
     @skip_no_ollama
     def test_ollama_invoke_returns_non_empty_response(self):
         """Ollama model should respond to a basic invoke() call."""
-        from src.core.llm import get_llm
+        from agentic_patterns.core.llm import get_llm
 
         llm = get_llm("ollama")
         response = llm.invoke(SMOKE_PROMPT)
@@ -240,7 +240,7 @@ class TestOllamaSmoke:
     @skip_no_ollama
     def test_ollama_model_override(self):
         """get_llm('ollama', model=...) should use the specified model."""
-        from src.core.llm import get_llm
+        from agentic_patterns.core.llm import get_llm
 
         llm = get_llm("ollama", model="llama3.1")
         assert llm.model == "llama3.1"
@@ -255,7 +255,7 @@ class TestAnthropicSmoke:
         """get_llm('anthropic') should return a LangChain BaseChatModel."""
         from langchain_core.language_models.chat_models import BaseChatModel
 
-        from src.core.llm import get_llm
+        from agentic_patterns.core.llm import get_llm
 
         llm = get_llm("anthropic")
         assert isinstance(llm, BaseChatModel)
@@ -264,7 +264,7 @@ class TestAnthropicSmoke:
     @skip_no_anthropic
     def test_anthropic_invoke_returns_non_empty_response(self):
         """Anthropic model should respond to a basic invoke() call."""
-        from src.core.llm import get_llm
+        from agentic_patterns.core.llm import get_llm
 
         llm = get_llm("anthropic")
         response = llm.invoke(SMOKE_PROMPT)
@@ -277,7 +277,7 @@ class TestAnthropicSmoke:
     @skip_no_anthropic
     def test_anthropic_haiku_model_override(self):
         """Haiku override should set the cheaper model on the returned instance."""
-        from src.core.llm import get_llm
+        from agentic_patterns.core.llm import get_llm
 
         llm = get_llm("anthropic", model="claude-haiku-4-5-20251001")
         assert llm.model == "claude-haiku-4-5-20251001"
@@ -292,7 +292,7 @@ class TestOpenAISmoke:
         """get_llm('openai') should return a LangChain BaseChatModel."""
         from langchain_core.language_models.chat_models import BaseChatModel
 
-        from src.core.llm import get_llm
+        from agentic_patterns.core.llm import get_llm
 
         llm = get_llm("openai")
         assert isinstance(llm, BaseChatModel)
@@ -301,7 +301,7 @@ class TestOpenAISmoke:
     @skip_no_openai
     def test_openai_invoke_returns_non_empty_response(self):
         """OpenAI model should respond to a basic invoke() call."""
-        from src.core.llm import get_llm
+        from agentic_patterns.core.llm import get_llm
 
         llm = get_llm("openai")
         response = llm.invoke(SMOKE_PROMPT)
@@ -314,7 +314,7 @@ class TestOpenAISmoke:
     @skip_no_openai
     def test_openai_mini_model_override(self):
         """gpt-4o model override should be stored on the returned instance."""
-        from src.core.llm import get_llm
+        from agentic_patterns.core.llm import get_llm
 
         llm = get_llm("openai", model="gpt-4o")
         assert llm.model_name == "gpt-4o"

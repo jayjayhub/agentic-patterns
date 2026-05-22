@@ -1,5 +1,5 @@
-from src.core.llm import get_llm
-from src.patterns.react_agent import build_react_agent, run_react_agent
+from agentic_patterns.core.llm import get_llm
+from agentic_patterns.patterns.react_agent import build_react_agent, run_react_agent
 from langchain_core.tools import tool
 
 @tool

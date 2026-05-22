@@ -35,7 +35,7 @@ agentic-patterns/
 |---|---------|--------|--------|------|-------|
 | 0 | LLM Factory (`get_llm`) | done | `src/core/llm.py` | — | `tests/test_llm.py` |
 | 1 | ReAct Agent | done | `src/patterns/react_agent.py` | [docs/01-react-agent.md](docs/01-react-agent.md) | `tests/test_react_agent.py` |
-| 2 | Reflection / Self-Critique | planned | `src/patterns/reflection_agent.py` | — | — |
+| 2 | Reflection / Self-Critique | done | `src/patterns/reflection_agent.py` | [docs/02-reflection-agent.md](docs/02-reflection-agent.md) | `tests/test_reflection_agent.py` |
 | 3 | Plan and Execute | planned | `src/patterns/plan_execute.py` | — | — |
 | 4 | Multi-Agent Orchestrator | planned | `src/patterns/multi_agent.py` | — | — |
 | 5 | Human-in-the-Loop | planned | `src/patterns/hitl_agent.py` | — | — |

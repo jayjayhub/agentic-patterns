@@ -1,5 +1,5 @@
 """
-src/patterns/react_agent.py
+src/agentic_patterns/patterns/react_agent.py
 ============================
 Pattern 1: ReAct (Reason + Act) Agent
 

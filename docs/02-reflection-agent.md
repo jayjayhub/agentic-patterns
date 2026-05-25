@@ -110,13 +110,13 @@ Benefits over PythonREPLTool:
 - No dependency conflicts
 - Isolated process (crashes do not affect the agent)
 - 10-second timeout prevents infinite loops
-- Reusable in other patterns (exported from `agentic_patterns.patterns.reflection_agent`)
+- Reusable in other patterns (exported from `reflection_agent.py`)
 
 ---
 
 ## Implementation
 
-**File:** `agentic_patterns/patterns/reflection_agent.py`
+**File:** `src/agentic_patterns/patterns/reflection_agent.py`
 
 ### Public API
 

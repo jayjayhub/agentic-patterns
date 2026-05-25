@@ -89,7 +89,7 @@ runner.invoke({"input": "What is 2 + 2?", "chat_history": []})
 
 ## Implementation
 
-**File:** `agentic_patterns/patterns/react_agent.py`
+**File:** `src/agentic_patterns/patterns/react_agent.py`
 
 ### Public API
 

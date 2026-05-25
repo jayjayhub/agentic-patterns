@@ -1,5 +1,5 @@
 """
-src/patterns/reflection_agent.py
+src/agentic_patterns/patterns/reflection_agent.py
 ==================================
 Pattern 2: Reflection / Self-Critique Agent
 

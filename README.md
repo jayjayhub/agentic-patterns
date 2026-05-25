@@ -13,6 +13,10 @@ agentic-patterns/
 ├── .env.example                   # copy to .env and fill in your keys
 ├── docs/                          # pattern documentation
 │   └── 01-react-agent.md
+├── examples/
+│   └── patterns/
+│       ├── plan_execute_example.py
+│       └── multi_agent_example.py
 ├── src/
 │   └── agentic_patterns/
 │       ├── __init__.py
@@ -34,14 +38,14 @@ agentic-patterns/
 
 ## Patterns
 
-| # | Pattern | Status | Source | Docs | Tests |
-|---|---------|--------|--------|------|-------|
-| 0 | LLM Factory (`get_llm`) | done | `src/agentic_patterns/core/llm.py` | — | `tests/test_llm.py` |
-| 1 | ReAct Agent | done | `src/agentic_patterns/patterns/react_agent.py` | [docs/01-react-agent.md](docs/01-react-agent.md) | `tests/test_react_agent.py` |
-| 2 | Reflection / Self-Critique | done | `src/agentic_patterns/patterns/reflection_agent.py` | [docs/02-reflection-agent.md](docs/02-reflection-agent.md) | `tests/test_reflection_agent.py` |
-| 3 | Plan and Execute | done | `src/agentic_patterns/patterns/plan_execute_agent.py` | [docs/03-plan-execute-agent.md](docs/03-plan-execute-agent.md) | `tests/test_plan_execute_agent.py` |
-| 4 | Multi-Agent Orchestrator | planned | `src/agentic_patterns/patterns/multi_agent.py` | — | — |
-| 5 | Human-in-the-Loop | planned | `src/agentic_patterns/patterns/hitl_agent.py` | — | — |
+| # | Pattern | Status | Source | Docs | Tests | Example |
+|---|---------|--------|--------|------|-------|---------|
+| 0 | LLM Factory (`get_llm`) | done | `src/agentic_patterns/core/llm.py` | — | `tests/test_llm.py` | — |
+| 1 | ReAct Agent | done | `src/agentic_patterns/patterns/react_agent.py` | [docs/01-react-agent.md](docs/01-react-agent.md) | `tests/test_react_agent.py` | — |
+| 2 | Reflection / Self-Critique | done | `src/agentic_patterns/patterns/reflection_agent.py` | [docs/02-reflection-agent.md](docs/02-reflection-agent.md) | `tests/test_reflection_agent.py` | — |
+| 3 | Plan and Execute | done | `src/agentic_patterns/patterns/plan_execute_agent.py` | [docs/03-plan-execute-agent.md](docs/03-plan-execute-agent.md) | `tests/test_plan_execute_agent.py` | `examples/patterns/plan_execute_example.py` |
+| 4 | Multi-Agent Orchestrator | done | `src/agentic_patterns/patterns/multi_agent.py` | [docs/04-multi-agent.md](docs/04-multi-agent.md) | `tests/test_multi_agent.py` | `examples/patterns/multi_agent_example.py` |
+| 5 | Human-in-the-Loop | planned | `src/agentic_patterns/patterns/hitl_agent.py` | — | — | — |
 
 ---
 

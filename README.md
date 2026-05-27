@@ -16,7 +16,9 @@ agentic-patterns/
 ├── examples/
 │   └── patterns/
 │       ├── plan_execute_example.py
-│       └── multi_agent_example.py
+│       ├── multi_agent_example.py
+│       ├── hitl_example.py
+│       └── router_example.py
 ├── src/
 │   └── agentic_patterns/
 │       ├── __init__.py
@@ -25,13 +27,21 @@ agentic-patterns/
 │       │   └── llm.py             # get_llm() factory — import this everywhere
 │       └── patterns/
 │           ├── __init__.py
-│           ├── react_agent.py     # Pattern 1: ReAct
-│           ├── reflection_agent.py  # Pattern 2: Reflection
-│           └── plan_execute_agent.py  # Pattern 3: Plan and Execute
+│           ├── react_agent.py          # Pattern 1: ReAct
+│           ├── reflection_agent.py     # Pattern 2: Reflection
+│           ├── plan_execute_agent.py   # Pattern 3: Plan and Execute
+│           ├── multi_agent.py          # Pattern 4: Multi-Agent Orchestrator
+│           ├── hitl_agent.py           # Pattern 5: Human-in-the-Loop
+│           └── router_agent.py         # Pattern 6: Router / Dispatcher
 └── tests/
     ├── __init__.py
     ├── test_llm.py
-    └── test_react_agent.py
+    ├── test_react_agent.py
+    ├── test_reflection_agent.py
+    ├── test_plan_execute_agent.py
+    ├── test_multi_agent.py
+    ├── test_hitl_agent.py
+    └── test_router_agent.py
 ```
 
 ---
@@ -45,7 +55,8 @@ agentic-patterns/
 | 2 | Reflection / Self-Critique | done | `src/agentic_patterns/patterns/reflection_agent.py` | [docs/02-reflection-agent.md](docs/02-reflection-agent.md) | `tests/test_reflection_agent.py` | — |
 | 3 | Plan and Execute | done | `src/agentic_patterns/patterns/plan_execute_agent.py` | [docs/03-plan-execute-agent.md](docs/03-plan-execute-agent.md) | `tests/test_plan_execute_agent.py` | `examples/patterns/plan_execute_example.py` |
 | 4 | Multi-Agent Orchestrator | done | `src/agentic_patterns/patterns/multi_agent.py` | [docs/04-multi-agent.md](docs/04-multi-agent.md) | `tests/test_multi_agent.py` | `examples/patterns/multi_agent_example.py` |
-| 5 | Human-in-the-Loop | planned | `src/agentic_patterns/patterns/hitl_agent.py` | — | — | — |
+| 5 | Human-in-the-Loop | done | `src/agentic_patterns/patterns/hitl_agent.py` | [docs/05-hitl-agent.md](docs/05-hitl-agent.md) | `tests/test_hitl_agent.py` | `examples/patterns/hitl_example.py` |
+| 6 | Router / Dispatcher | done | `src/agentic_patterns/patterns/router_agent.py` | [docs/06-router-agent.md](docs/06-router-agent.md) | `tests/test_router_agent.py` | `examples/patterns/router_example.py` |
 
 ---
 

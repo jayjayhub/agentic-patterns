@@ -18,7 +18,9 @@ agentic-patterns/
 │       ├── plan_execute_example.py
 │       ├── multi_agent_example.py
 │       ├── hitl_example.py
-│       └── router_example.py
+│       ├── router_example.py
+│       ├── mcp_example.py
+│       └── skill_library_example.py
 ├── src/
 │   └── agentic_patterns/
 │       ├── __init__.py
@@ -32,7 +34,9 @@ agentic-patterns/
 │           ├── plan_execute_agent.py   # Pattern 3: Plan and Execute
 │           ├── multi_agent.py          # Pattern 4: Multi-Agent Orchestrator
 │           ├── hitl_agent.py           # Pattern 5: Human-in-the-Loop
-│           └── router_agent.py         # Pattern 6: Router / Dispatcher
+│           ├── router_agent.py         # Pattern 6: Router / Dispatcher
+│           ├── mcp_agent.py            # Pattern 7: MCP Agent
+│           └── skill_library_agent.py  # Pattern 8: Skill Library
 └── tests/
     ├── __init__.py
     ├── test_llm.py
@@ -41,7 +45,9 @@ agentic-patterns/
     ├── test_plan_execute_agent.py
     ├── test_multi_agent.py
     ├── test_hitl_agent.py
-    └── test_router_agent.py
+    ├── test_router_agent.py
+    ├── test_mcp_agent.py
+    └── test_skill_library_agent.py
 ```
 
 ---
@@ -57,6 +63,8 @@ agentic-patterns/
 | 4 | Multi-Agent Orchestrator | done | `src/agentic_patterns/patterns/multi_agent.py` | [docs/04-multi-agent.md](docs/04-multi-agent.md) | `tests/test_multi_agent.py` | `examples/patterns/multi_agent_example.py` |
 | 5 | Human-in-the-Loop | done | `src/agentic_patterns/patterns/hitl_agent.py` | [docs/05-hitl-agent.md](docs/05-hitl-agent.md) | `tests/test_hitl_agent.py` | `examples/patterns/hitl_example.py` |
 | 6 | Router / Dispatcher | done | `src/agentic_patterns/patterns/router_agent.py` | [docs/06-router-agent.md](docs/06-router-agent.md) | `tests/test_router_agent.py` | `examples/patterns/router_example.py` |
+| 7 | MCP Agent | done | `src/agentic_patterns/patterns/mcp_agent.py` | [docs/07-mcp-agent.md](docs/07-mcp-agent.md) | `tests/test_mcp_agent.py` | `examples/patterns/mcp_example.py` |
+| 8 | Skill Library Agent | done | `src/agentic_patterns/patterns/skill_library_agent.py` | [docs/08-skill-library-agent.md](docs/08-skill-library-agent.md) | `tests/test_skill_library_agent.py` | `examples/patterns/skill_library_example.py` |
 
 ---
 

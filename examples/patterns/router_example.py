@@ -199,8 +199,8 @@ def run_interactive(provider: str, model: str | None) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Router / Dispatcher — runnable example")
-    parser.add_argument("--provider", choices=["ollama", "anthropic", "openai"], default="anthropic")
-    parser.add_argument("--model", default=None)
+    parser.add_argument("--provider", choices=["ollama", "anthropic", "openai"], default="ollama")
+    parser.add_argument("--model", default="laguna-xs-2.1:nvfp4")
     parser.add_argument("--interactive", action="store_true", help="Interactive mode")
     args = parser.parse_args()
 

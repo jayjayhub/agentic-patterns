@@ -320,8 +320,8 @@ def run_interactive(provider: str, model: str | None, strategy: str) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Skill Library Agent — runnable example")
-    parser.add_argument("--provider",    choices=["ollama", "anthropic", "openai"], default="anthropic")
-    parser.add_argument("--model",       default=None)
+    parser.add_argument("--provider",    choices=["ollama", "anthropic", "openai"], default="ollama")
+    parser.add_argument("--model",       default="laguna-xs-2.1:nvfp4")
     parser.add_argument("--strategy",    choices=["auto", "llm", "semantic"], default="llm")
     parser.add_argument("--compare",     action="store_true", help="Compare LLM vs semantic selection")
     parser.add_argument("--interactive", action="store_true")

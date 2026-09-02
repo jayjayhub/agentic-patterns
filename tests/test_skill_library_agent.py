@@ -21,8 +21,12 @@ import os
 from unittest.mock import MagicMock
 
 import pytest
+from dotenv import load_dotenv
 from langchain_core.messages import AIMessage, HumanMessage
 from langchain_core.tools import tool
+
+# Load .env BEFORE skip conditions are evaluated (they run at module import time)
+load_dotenv(override=True)
 
 
 # ── Shared test tools ──────────────────────────────────────────────────────

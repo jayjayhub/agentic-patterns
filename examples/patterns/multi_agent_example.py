@@ -159,8 +159,8 @@ def main() -> None:
     parser.add_argument(
         "--provider",
         choices=["ollama", "anthropic", "openai"],
-        default="anthropic",
-        help="LLM provider (default: anthropic)",
+        default="ollama",
+        help="LLM provider (default: ollama)",
     )
     parser.add_argument(
         "--model",

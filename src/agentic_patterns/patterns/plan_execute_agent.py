@@ -243,9 +243,13 @@ def build_plan_execute_agent(
     """
     resolved_tools: list[BaseTool] = tools if tools is not None else [execute_python]
 
-    # Pre-bind structured LLMs for planner and replanner roles
-    planner_llm  = llm.with_structured_output(Plan)
-    replanner_llm = llm.with_structured_output(ReplanDecision)
+    # method="function_calling" is required for OpenAI when Pydantic models
+    # use default_factory fields (strict mode doesn't support them), and it's
+    # also the most reliable path for Ollama models — the default json_schema
+    # mode relies on constrained decoding that some Ollama models/quantizations
+    # silently ignore, returning free-form text instead of the requested schema.
+    planner_llm  = llm.with_structured_output(Plan, method="function_calling")
+    replanner_llm = llm.with_structured_output(ReplanDecision, method="function_calling")
 
     # Executor uses bind_tools so it can call tools within a single step
     executor_llm  = llm.bind_tools(resolved_tools)

@@ -28,7 +28,11 @@ import os
 from unittest.mock import MagicMock
 
 import pytest
+from dotenv import load_dotenv
 from langchain_core.messages import AIMessage
+
+# Load .env BEFORE skip conditions are evaluated (they run at module import time)
+load_dotenv(override=True)
 
 
 # ── Connectivity helpers ───────────────────────────────────────────────────
@@ -39,7 +43,7 @@ def _has_env(key: str) -> bool:
 
 def _ollama_reachable() -> bool:
     import urllib.request
-    base_url = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
+    base_url = os.getenv("OLLAMA_BASE_URL", "http://aix.veritaq.net:11434")
     try:
         urllib.request.urlopen(f"{base_url}/api/tags", timeout=2)
         return True
@@ -334,7 +338,7 @@ class TestHitlAnthropicSmoke:
         graph = build_hitl_agent(llm, risk_threshold="HIGH", max_iterations=4)
         result = run_hitl_agent(
             graph,
-            goal="Print the numbers 1 to 3 using Python.",
+            goal="Use the execute_python tool to print the numbers 1 to 3.",
             thread_id="smoke-hitl-audit",
             approval_callback=_always_approve,
         )
@@ -380,7 +384,7 @@ def _mock_llm_low_risk_final() -> MagicMock:
     )
     replanner_r = ReplannerDecision(is_complete=True, final_answer="Task complete.")
 
-    def _make_structured(schema):
+    def _make_structured(schema, **kwargs):
         s = MagicMock()
         if schema.__name__ == "ActionProposal":
             s.invoke = MagicMock(side_effect=[proposal, final_p] * 5)
@@ -412,7 +416,7 @@ def _mock_llm_high_risk_then_final() -> MagicMock:
     )
     replanner_r = ReplannerDecision(is_complete=True, final_answer="Done.")
 
-    def _make_structured(schema):
+    def _make_structured(schema, **kwargs):
         s = MagicMock()
         if schema.__name__ == "ActionProposal":
             s.invoke = MagicMock(side_effect=[high_p, final_p] * 5)

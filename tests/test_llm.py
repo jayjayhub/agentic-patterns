@@ -175,13 +175,19 @@ class TestGetLlmUnit:
             get_llm("openai")
 
     @pytest.mark.unit
-    def test_defaults_dict_has_all_providers(self):
-        """DEFAULTS must contain an entry for every valid provider."""
-        from agentic_patterns.core.llm import DEFAULTS, VALID_PROVIDERS
+    def test_missing_model_env_var_raises_environment_error(self, monkeypatch):
+        """
+        Every provider's default model comes from {PROVIDER}_MODEL in .env —
+        there is no hardcoded fallback. get_llm() must raise a clear
+        EnvironmentError (not a cryptic SDK error) when it's unset.
+        """
+        monkeypatch.setenv("ANTHROPIC_API_KEY", "fake-key-for-unit-test")
+        monkeypatch.delenv("ANTHROPIC_MODEL", raising=False)
 
-        for provider in VALID_PROVIDERS:
-            assert provider in DEFAULTS, f"DEFAULTS missing entry for provider '{provider}'"
-            assert DEFAULTS[provider], f"DEFAULTS['{provider}'] must be a non-empty string"
+        from agentic_patterns.core.llm import get_llm
+
+        with pytest.raises(EnvironmentError, match="ANTHROPIC_MODEL"):
+            get_llm("anthropic")
 
     @pytest.mark.unit
     def test_model_override_is_respected(self, monkeypatch):
@@ -242,8 +248,8 @@ class TestOllamaSmoke:
         """get_llm('ollama', model=...) should use the specified model."""
         from agentic_patterns.core.llm import get_llm
 
-        llm = get_llm("ollama", model="llama3.1")
-        assert llm.model == "llama3.1"
+        llm = get_llm("ollama")
+        assert llm.model == os.getenv("OLLAMA_MODEL"), "Default model should come from OLLAMA_MODEL in .env"
 
 
 class TestAnthropicSmoke:

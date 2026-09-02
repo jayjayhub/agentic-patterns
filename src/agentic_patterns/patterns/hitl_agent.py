@@ -261,6 +261,11 @@ RULE: Any step involving Python code MUST use tool_name="execute_python".
 
 If the goal is fully achieved based on prior outputs, set is_final=True and
 write a final_answer summarising what was accomplished.
+
+RULE: Never set is_final=True on your very first proposal if the goal requires
+running code or taking an action. You must propose and execute at least one
+real action first — do not claim success without an actual COMPLETED STEPS
+entry to back it up.
 """.strip()
 
 _REPLANNER_SYSTEM = """

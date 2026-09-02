@@ -46,7 +46,7 @@ def _has_env(key: str) -> bool:
 
 def _ollama_reachable() -> bool:
     import urllib.request
-    base_url = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
+    base_url = os.getenv("OLLAMA_BASE_URL", "http://aix.veritaq.net:11434")
     try:
         urllib.request.urlopen(f"{base_url}/api/tags", timeout=2)
         return True

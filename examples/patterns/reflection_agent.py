@@ -3,7 +3,7 @@ from agentic_patterns.core.llm import get_llm
 from agentic_patterns.patterns.reflection_agent import build_reflect_agent, run_reflect_agent
 
 # Step 1 — pick your provider
-llm = get_llm("openai")                          # or "openai" or "ollama"
+llm = get_llm("ollama")                          # or "openai" or "ollama"
 
 # Step 2 — build the agent once (do this at startup, not per request)
 graph = build_reflect_agent(llm, max_iterations=3)

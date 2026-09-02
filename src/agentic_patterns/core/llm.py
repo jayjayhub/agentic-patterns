@@ -49,16 +49,7 @@ from langchain_core.language_models.chat_models import BaseChatModel
 load_dotenv(override=True)
 
 
-# ── Default model names ────────────────────────────────────────────────────
-# Change a default here and every caller picks it up automatically.
-
-DEFAULTS: dict[str, str] = {
-    "ollama":    "llama3.1",
-    "anthropic": "claude-sonnet-4-6",
-    "openai":    "gpt-4o-mini",
-}
-
-VALID_PROVIDERS = list(DEFAULTS.keys())
+VALID_PROVIDERS = ["ollama", "anthropic", "openai"]
 
 
 def get_llm(
@@ -76,8 +67,9 @@ def get_llm(
     Args:
         provider:    Which LLM backend to use. One of: "ollama", "anthropic",
                      "openai". Defaults to "ollama" (local-first mindset).
-        model:       Model name override. If None, uses the provider default
-                     from DEFAULTS. Pass a string to override.
+        model:       Model name override. If None, falls back to the
+                     {PROVIDER}_MODEL env var (e.g. OPENAI_MODEL, set in
+                     .env). Pass a string to override.
         temperature: Sampling temperature. 0.0 = deterministic (good for
                      agents). Use 0.3-0.7 for more creative tasks.
         **kwargs:    Forwarded directly to the provider constructor. Useful
@@ -100,7 +92,13 @@ def get_llm(
             f"Valid options: {', '.join(VALID_PROVIDERS)}"
         )
 
-    resolved_model = model or DEFAULTS[provider]
+    resolved_model = model or os.getenv(f"{provider.upper()}_MODEL")
+
+    if resolved_model is None:
+        raise EnvironmentError(
+            f"No model specified for provider '{provider}'. "
+            f"Set {provider.upper()}_MODEL in your .env file or pass model=... explicitly."
+        )
 
     if provider == "ollama":
         return _make_ollama(resolved_model, temperature, **kwargs)
@@ -131,7 +129,7 @@ def _make_ollama(model: str, temperature: float, **kwargs: Any) -> BaseChatModel
             "langchain-ollama is not installed. Run: pip install langchain-ollama"
         ) from e
 
-    base_url = kwargs.pop("base_url", os.getenv("OLLAMA_BASE_URL", "http://localhost:11434"))
+    base_url = kwargs.pop("base_url", os.getenv("OLLAMA_BASE_URL", "http://aix.veritaq.net:11434"))
 
     return ChatOllama(
         model=model,
@@ -160,10 +158,14 @@ def _make_anthropic(model: str, temperature: float, **kwargs: Any) -> BaseChatMo
         ) from e
 
     _require_env_key("ANTHROPIC_API_KEY", "Anthropic")
+    _require_env_key("ANTHROPIC_WORKSPACE_ID", "Anthropic Workspace ID")
 
     return ChatAnthropic(
         model_name=model,
         temperature=temperature,
+        default_headers={
+            "anthropic-workspace-id": os.getenv("ANTHROPIC_WORKSPACE_ID")
+        },
         **kwargs,
     )
 

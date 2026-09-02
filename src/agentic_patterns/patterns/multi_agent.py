@@ -257,7 +257,10 @@ def build_multi_agent(
     resolved_worker = worker_llm or supervisor_llm
 
     # Supervisor uses structured output — routing is its only job
-    routing_llm = supervisor_llm.with_structured_output(RoutingDecision)
+    # method="function_calling" is the most reliable path for Ollama models —
+    # the default json_schema mode relies on constrained decoding that some
+    # Ollama models/quantizations silently ignore, returning free-form text.
+    routing_llm = supervisor_llm.with_structured_output(RoutingDecision, method="function_calling")
 
     # Specialist LLMs
     code_llm     = resolved_worker.bind_tools([execute_python])

@@ -13,6 +13,7 @@ dependencies = [
     "langchain-openai>=1.2.1",
     "langgraph>=1.2.0",
     "langsmith>=0.8.5",
+    "numpy>=2.5.2",
     "python-dotenv>=1.2.2",
     "rich>=15.0.0",
 ]

@@ -148,12 +148,12 @@ def main() -> None:
     parser.add_argument(
         "--provider",
         choices=["ollama", "anthropic", "openai"],
-        default="anthropic",
-        help="LLM provider to use (default: anthropic)",
+        default="ollama",
+        help="LLM provider to use (default: ollama)",
     )
     parser.add_argument(
         "--model",
-        default=None,
+        default="laguna-xs-2.1:nvfp4",
         help="Model override (e.g. claude-haiku-4-5-20251001, gpt-4o-mini)",
     )
     parser.add_argument(

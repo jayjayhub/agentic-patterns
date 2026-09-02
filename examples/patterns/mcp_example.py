@@ -261,8 +261,8 @@ def run_interactive(
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="MCP Agent — runnable example")
-    parser.add_argument("--provider",     choices=["ollama", "anthropic", "openai"], default="anthropic")
-    parser.add_argument("--model",        default=None)
+    parser.add_argument("--provider",     choices=["ollama", "anthropic", "openai"], default="ollama")
+    parser.add_argument("--model",        default="qwen3.8:27b-mlx")
     parser.add_argument("--dir",          default=None, help="Directory for filesystem server (default: tmp)")
     parser.add_argument("--remote",       default=None, help="Remote MCP server URL (SSE)")
     parser.add_argument("--interactive",  action="store_true")

@@ -126,8 +126,8 @@ def print_result(result: HitlResult) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="HITL Agent — runnable example")
-    parser.add_argument("--provider", choices=["ollama", "anthropic", "openai"], default="anthropic")
-    parser.add_argument("--model", default=None)
+    parser.add_argument("--provider", choices=["ollama", "anthropic", "openai"], default="ollama")
+    parser.add_argument("--model", default="qwen3.8:27b-mlx")
     parser.add_argument("--mode", choices=["interactive", "auto-approve", "auto-reject"], default="interactive")
     parser.add_argument("--threshold", choices=["LOW", "MEDIUM", "HIGH", "CRITICAL"], default="MEDIUM")
     args = parser.parse_args()

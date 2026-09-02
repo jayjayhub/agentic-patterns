@@ -20,7 +20,11 @@ import os
 from unittest.mock import MagicMock
 
 import pytest
+from dotenv import load_dotenv
 from langchain_core.messages import AIMessage, HumanMessage
+
+# Load .env BEFORE skip conditions are evaluated (they run at module import time)
+load_dotenv(override=True)
 
 
 # ── Connectivity helpers ───────────────────────────────────────────────────
@@ -375,7 +379,7 @@ def _mock_llm_success() -> MagicMock:
     )
     executor_msg = AIMessage(content="Step completed.", tool_calls=[])
 
-    def _make_structured(schema):
+    def _make_structured(schema, **kwargs):
         structured = MagicMock()
         if schema.__name__ == "Plan":
             structured.invoke = MagicMock(return_value=plan_resp)
@@ -405,7 +409,7 @@ def _mock_llm_never_complete() -> MagicMock:
     )
     executor_msg = AIMessage(content="Done.", tool_calls=[])
 
-    def _make_structured(schema):
+    def _make_structured(schema, **kwargs):
         structured = MagicMock()
         if schema.__name__ == "Plan":
             structured.invoke = MagicMock(return_value=plan_resp)
